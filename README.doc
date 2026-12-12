@@ -1,0 +1,91 @@
+====================================================================
+CROSBY'S PEXELS — PHOTOGRAPHY BOOKING & INQUIRY WEB APPLICATION
+====================================================================
+
+Course: Web Development – Individual Practical Assignment (BBIT2023)
+Author / Developer: Ephraim Odongo
+Live Website URL: http://crosby.atwebpages.com
+GitHub Repository: https://github.com/eigs733-code/crosbys-pexels
+
+--------------------------------------------------------------------
+1. APPLICATION OVERVIEW & PURPOSE
+--------------------------------------------------------------------
+Crosby's Pexels is a full-stack, responsive photography portfolio and
+booking inquiry web application built for a Nairobi-based photography
+studio. It solves a real-world data collection need by allowing
+prospective clients to explore studio services, view categorized
+photography collections, compare transparent packages in Kenyan
+Shillings (KES), and submit structured event booking inquiries online.
+
+Submitted inquiries are validated on both the client and server sides,
+stored securely in a MySQL database using prepared statements, and
+managed by studio staff through a session-authenticated Admin Portal.
+
+--------------------------------------------------------------------
+2. KEY FEATURES
+--------------------------------------------------------------------
+- Home Page (index.html):
+  Responsive light editorial design with a split-screen hero, animated
+  scroll cue, infinite category marquee, count-up studio statistics,
+  interactive Bento portfolio preview, KES package tiers (Basic:
+  KES 15,000; Standard: KES 35,000; Premium: KES 65,000), client
+  testimonials, and a comprehensive footer with Nairobi studio details.
+
+- About Page (about.html):
+  Highlights Founder & CEO Ephraim Odongo, studio cameras and lighting
+  equipment (Sony A7R V, Canon EOS R5, Profoto B10X, DJI Mavic 3 Pro),
+  shooting environments, and visual package cards.
+
+- Interactive Gallery (gallery.html):
+  Features an "All Categories" Bento grid with hover-activated
+  left/right photo sliders, plus individual category menu tabs
+  (Weddings, Portraits, Editorial, Graduations, Corporate) that render
+  layered multi-photo mosaics and a full-screen keyboard-accessible
+  lightbox.
+
+- Booking Inquiry Form (book.html):
+  Collects 6 structured fields across 4 HTML form control types:
+  1) Full Name (text input)
+  2) Email Address (email input)
+  3) Phone Number (tel input)
+  4) Preferred Event Date (date picker with past dates disabled)
+  5) Event Type (select dropdown)
+  6) Photography Package (radio buttons with live KES summary preview)
+
+- Admin Portal (admin_login.php, admin.php, logout.php):
+  Protected by PHP session authentication. Displays all submitted
+  inquiries in a clean table (Name, Email, Phone, Event Date, Event
+  Type, Package, Status) with one-click "Tick" (Approve) and "Decline"
+  (Delete) actions to keep the dashboard organized.
+
+--------------------------------------------------------------------
+3. TECHNOLOGIES & SECURITY PRACTICES
+--------------------------------------------------------------------
+- Frontend: HTML5, CSS3 (shared style.css with responsive mobile
+  hamburger menu and 2x2 mobile grid layouts), Vanilla JavaScript
+  (script.js for form validation, scroll animations, and sliders).
+- Backend: PHP (mysqli with parameterized prepared statements to
+  prevent SQL injection, server-side input validation, htmlspecialchars
+  output escaping to prevent XSS, and PHP sessions for admin auth).
+- Database: MySQL (table `bookings` defined in setup.sql).
+- Credential Safety: Sensitive database credentials are stored in
+  config.php, which is excluded from GitHub via .gitignore. A safe
+  template is provided in config.example.php.
+
+--------------------------------------------------------------------
+4. FILE STRUCTURE
+--------------------------------------------------------------------
+- index.html          : Studio homepage and package overview
+- about.html          : Founder profile, equipment, settings & packages
+- gallery.html        : Categorized interactive Bento photo gallery
+- book.html           : Client booking & inquiry form
+- style.css           : Shared responsive light-theme stylesheet
+- script.js           : Client-side validation, sliders & animations
+- process_booking.php : Server-side validation & MySQL INSERT script
+- admin_login.php     : Session-based admin login page
+- admin.php           : Protected admin dashboard (Approve / Decline)
+- logout.php          : Admin session logout handler
+- setup.sql           : MySQL table creation script
+- config.example.php  : Safe database configuration template
+- .gitignore          : Excludes config.php from version control
+- founder-ephraim.jpg : Founder portrait image
